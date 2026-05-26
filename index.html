@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Magic Board - Perfect System</title>
+    <style>
+        /* إخفاء أي هوامش وضمان سواد كامل */
+        body, html { 
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            overflow: hidden; background: #000;
+            user-select: none; -webkit-tap-highlight-color: transparent;
+            font-family: Arial, sans-serif;
+        }
+
+        /* شاشة السبورة الخضراء التحتية */
+        .main-board {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #1e3d33;
+            background-image: radial-gradient(#2c5d4b 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1;
+        }
+
+        /* شاشة التعتيم (تبدو كأن الهاتف مطفأ) */
+        #lock-screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 5000;
+            display: block;
+            cursor: pointer;
+        }
+
+        #magic-text {
+            color: #ffffff; font-size: 70px; font-weight: bold;
+            text-align: center; width: 90%; direction: rtl;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+            display: none;
+            z-index: 2;
+        }
+
+        /* حاوية التحكم السرية - مقسمة للضغط السري */
+        .secret-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            z-index: 6000;
+            pointer-events: none; /* تجعلها غير مرئية للمس العادي */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen"></div>
+
+    <div class="main-board">
+        <div id="magic-text">تم التوقع بنجاح! 🎩</div>
+    </div>
+
+    <script>
+        const lockScreen = document.getElementById('lock-screen');
+        const magicText = document.getElementById('magic-text');
+
+        // نظام النقرات لفتح الشاشة السوداء وإظهار السبورة والتوقع
+        // عند الضغط المطول (أكثر من ثانية) على الشاشة السوداء يتم تفعيل الخدعة
+        let pressTimer;
+
+        lockScreen.addEventListener('pointerdown', (e) => {
+            pressTimer = window.setTimeout(() => {
+                // تأثير الخدعة: اختفاء السواد وظهور النص السحري
+                lockScreen.style.display = 'none';
+                magicText.style.display = 'block';
+            }, 1000); // 1000 ميلي ثانية تعني ثانية واحدة كاملة
+        });
+
+        lockScreen.addEventListener('pointerup', () => {
+            clearTimeout(pressTimer);
+        });
+
+        lockScreen.addEventListener('pointerleave', () => {
+            clearTimeout(pressTimer);
+        });
+    </script>
+</body>
+</html>
